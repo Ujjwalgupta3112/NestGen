@@ -26,7 +26,6 @@ const AdminUsers = () => {
   const filterRef = useRef(null);
   const { token } = useAuth();
 
-  // Fetch users
   useEffect(() => {
     if (!token) return;
 
@@ -56,7 +55,6 @@ const AdminUsers = () => {
     fetchUsers();
   }, [token]);
 
-  // Close filter dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (filterRef.current && !filterRef.current.contains(e.target)) {
@@ -73,7 +71,6 @@ const AdminUsers = () => {
     return users.filter((user) => user.role === roleFilter);
   }, [users, roleFilter]);
 
-  // Block / Unblock (toggle) a user
   const handleBlock = async (id) => {
     if (busyUserId === id) return;
 
@@ -109,7 +106,6 @@ const AdminUsers = () => {
     }
   };
 
-  // Delete a user
   const handleDelete = async (id) => {
     if (busyUserId === id) return;
     if (!window.confirm("Are you sure you want to delete this user?")) return;
@@ -195,114 +191,193 @@ const AdminUsers = () => {
           </div>
         </div>
 
-        <div className={s.tableWrapper}>
-          <table className={s.table}>
-            <thead className={s.thead}>
-              <tr className={s.tableRow}>
-                <th className={s.thUserInfo}>User Info</th>
-                <th className={s.thRole}>Role</th>
-                <th className={s.thContact}>Contact Details</th>
-                <th className={s.thStatus}>Account Status</th>
-                <th className={s.thActions}>Actions</th>
-              </tr>
-            </thead>
+        {/* Mobile stacked cards (no horizontal sliding) */}
+        <div className="divide-y divide-[#f1f5f9] md:hidden">
+          {filteredUsers.length > 0 ? (
+            filteredUsers.map((user) => {
+              const isBusy = busyUserId === user._id;
+              return (
+                <div key={user._id} className="p-4 space-y-3 bg-white">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={s.userAvatar}>
+                        {user.name?.charAt(0).toUpperCase() || "U"}
+                      </div>
+                      <div className="min-w-0">
+                        <div className={s.userInfoName}>{user.name}</div>
+                        <div className={s.userInfoId}>
+                          ID:{user._id.slice(-8).toUpperCase()}
+                        </div>
+                      </div>
+                    </div>
+                    <span className={s.roleBadge(user.role)}>{user.role}</span>
+                  </div>
 
-            <tbody>
-              {filteredUsers.length > 0 ? (
-                filteredUsers.map((user) => {
-                  const isBusy = busyUserId === user._id;
-                  return (
-                    <tr key={user._id} className={s.tableRow}>
-                      <td className={s.tdUserInfo}>
-                        <div className={s.userInfo}>
+                  <div className="space-y-1.5 text-sm text-text-main">
+                    <div className="flex items-center gap-2 break-all">
+                      <HiOutlineMail className="shrink-0 text-[#94a2b8]" />
+                      <span>{user.email}</span>
+                    </div>
+                    {user.phone && (
+                      <div className="flex items-center gap-2">
+                        <HiOutlineIdentification className="shrink-0 text-[#94a3b8]" />
+                        <span>{user.phone}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    {user.isBlocked ? (
+                      <span className={s.statusBadgeBlocked}>
+                        <HiOutlineLockClosed size={14} /> Suspended
+                      </span>
+                    ) : (
+                      <span className={s.statusBadgeActive}>
+                        <HiOutlineLockOpen size={14} /> Active
+                      </span>
+                    )}
+
+                    <div className={s.actionsWrapper}>
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        className={s.blockButton(user.isBlocked)}
+                        onClick={() => handleBlock(user._id)}
+                        title={user.isBlocked ? "Unblock User" : "Block User"}
+                      >
+                        {user.isBlocked ? (
+                          <HiOutlineLockOpen size={18} />
+                        ) : (
+                          <HiOutlineLockClosed size={18} />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        className={s.deleteButton}
+                        onClick={() => handleDelete(user._id)}
+                        title="Delete User"
+                      >
+                        <HiOutlineTrash size={18} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          ) : (
+            <div className={s.emptyState}>No users found for this filter.</div>
+          )}
+        </div>
+
+        {/* Desktop table */}
+        <div className="hidden md:block">
+          <div className={s.tableWrapper}>
+            <table className={s.table}>
+              <thead className={s.thead}>
+                <tr className={s.tableRow}>
+                  <th className={s.thUserInfo}>User Info</th>
+                  <th className={s.thRole}>Role</th>
+                  <th className={s.thContact}>Contact Details</th>
+                  <th className={s.thStatus}>Account Status</th>
+                  <th className={s.thActions}>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {filteredUsers.length > 0 ? (
+                  filteredUsers.map((user) => {
+                    const isBusy = busyUserId === user._id;
+                    return (
+                      <tr key={user._id} className={s.tableRow}>
+                        <td className={s.tdUserInfo}>
                           <div className="flex items-center gap-4">
                             <div className={s.userAvatar}>
                               {user.name?.charAt(0).toUpperCase() || "U"}
                             </div>
-                          </div>
-
-                          <div>
-                            <div className={s.userInfoName}>{user.name}</div>
-                            <div className={s.userInfoId}>
-                              ID:{user._id.slice(-8).toUpperCase()}
+                            <div>
+                              <div className={s.userInfoName}>{user.name}</div>
+                              <div className={s.userInfoId}>
+                                ID:{user._id.slice(-8).toUpperCase()}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </td>
+                        </td>
 
-                      <td className={s.tdRole}>
-                        <span className={s.roleBadge(user.role)}>
-                          {user.role}
-                        </span>
-                      </td>
+                        <td className={s.tdRole}>
+                          <span className={s.roleBadge(user.role)}>
+                            {user.role}
+                          </span>
+                        </td>
 
-                      <td className={s.tdContact}>
-                        <div className={s.contactWrapper}>
-                          <div className={s.contactEmail}>
-                            <HiOutlineMail color="#94a2b8" />
-                            {user.email}
-                          </div>
-                          {user.phone && (
-                            <div className={s.contactPhone}>
-                              <HiOutlineIdentification color="#94a2b8" />{" "}
-                              {user.phone}
+                        <td className={s.tdContact}>
+                          <div className={s.contactWrapper}>
+                            <div className={s.contactEmail}>
+                              <HiOutlineMail color="#94a2b8" />
+                              {user.email}
                             </div>
-                          )}
-                        </div>
-                      </td>
-
-                      <td className={s.tdStatus}>
-                        {user.isBlocked ? (
-                          <span className={s.statusBadgeBlocked}>
-                            <HiOutlineLockClosed size={14} /> Suspended
-                          </span>
-                        ) : (
-                          <span className={s.statusBadgeActive}>
-                            <HiOutlineLockOpen size={14} /> Active
-                          </span>
-                        )}
-                      </td>
-
-                      <td className={s.tdActions}>
-                        <div className={s.actionsWrapper}>
-                          <button
-                            type="button"
-                            disabled={isBusy}
-                            className={s.blockButton(user.isBlocked)}
-                            onClick={() => handleBlock(user._id)}
-                            title={
-                              user.isBlocked ? "Unblock User" : "Block User"
-                            }
-                          >
-                            {user.isBlocked ? (
-                              <HiOutlineLockOpen size={18} />
-                            ) : (
-                              <HiOutlineLockClosed size={18} />
+                            {user.phone && (
+                              <div className={s.contactPhone}>
+                                <HiOutlineIdentification color="#94a3b8" />{" "}
+                                {user.phone}
+                              </div>
                             )}
-                          </button>
-                          <button
-                            type="button"
-                            disabled={isBusy}
-                            className={s.deleteButton}
-                            onClick={() => handleDelete(user._id)}
-                            title="Delete User"
-                          >
-                            <HiOutlineTrash size={18} />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })
-              ) : (
-                <tr>
-                  <td colSpan="5" className={s.emptyState}>
-                    No users found for this filter.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                          </div>
+                        </td>
+
+                        <td className={s.tdStatus}>
+                          {user.isBlocked ? (
+                            <span className={s.statusBadgeBlocked}>
+                              <HiOutlineLockClosed size={14} /> Suspended
+                            </span>
+                          ) : (
+                            <span className={s.statusBadgeActive}>
+                              <HiOutlineLockOpen size={14} /> Active
+                            </span>
+                          )}
+                        </td>
+
+                        <td className={s.tdActions}>
+                          <div className={s.actionsWrapper}>
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              className={s.blockButton(user.isBlocked)}
+                              onClick={() => handleBlock(user._id)}
+                              title={
+                                user.isBlocked ? "Unblock User" : "Block User"
+                              }
+                            >
+                              {user.isBlocked ? (
+                                <HiOutlineLockOpen size={18} />
+                              ) : (
+                                <HiOutlineLockClosed size={18} />
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              className={s.deleteButton}
+                              onClick={() => handleDelete(user._id)}
+                              title="Delete User"
+                            >
+                              <HiOutlineTrash size={18} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
+                ) : (
+                  <tr>
+                    <td colSpan="5" className={s.emptyState}>
+                      No users found for this filter.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </>
