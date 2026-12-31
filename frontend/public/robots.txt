@@ -1,0 +1,8 @@
+﻿User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-dashboard
+Disallow: /seller
+Disallow: /wishlist
+
+Sitemap: https://nestgen.vercel.app/sitemap.xml
