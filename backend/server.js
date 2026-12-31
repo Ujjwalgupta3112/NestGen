@@ -1,6 +1,6 @@
 import dns from 'node:dns';
 
-// DNS configuration for MongoDB Atlas
+// DNS configuration for MongoDB Atlas (local dev SRV workaround)
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 import express from 'express';
@@ -22,17 +22,30 @@ import chatRouter from "./routes/chat.routes.js";
 import { Server } from "socket.io";
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 // DB Connection
 connectDB();
 
 // Middleware
-const allowedOrigins = ['http://localhost:5173'];
+const envOrigins = (process.env.CLIENT_URLS || process.env.CLIENT_URL || "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/^["']|["']$/g, "").replace(/\/+$/, ""))
+    .filter(Boolean);
+
+const allowedOrigins = Array.from(
+    new Set(["http://localhost:5173", ...envOrigins])
+);
+
+const isOriginAllowed = (origin) => {
+    if (!origin) return true;
+    const normalized = origin.trim().replace(/\/+$/, "");
+    return allowedOrigins.includes(normalized);
+};
 
 app.use(cors({
     origin: function (origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (isOriginAllowed(origin)) {
             callback(null, true);
         } else {
             callback(new Error('Not allowed by CORS'));
@@ -119,13 +132,31 @@ app.get('/', (req, res) => {
     res.send('API WORKING');
 });
 
+// Clean CORS Error Handler
+app.use((err, req, res, next) => {
+    if (err?.message === "Not allowed by CORS") {
+        return res.status(403).json({
+            success: false,
+            message: "Not allowed by CORS",
+        });
+    }
+    next(err);
+});
+
 const server = http.createServer(app);
 
 // Socket.IO Setup
 const io = new Server(server, {
     cors: {
-        origin: allowedOrigins,
+        origin: function (origin, callback) {
+            if (isOriginAllowed(origin)) {
+                callback(null, true);
+            } else {
+                callback(new Error('Not allowed by CORS'));
+            }
+        },
         methods: ["GET", "POST"],
+        credentials: true,
     },
 });
 
