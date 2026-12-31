@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import {
   HiOutlineUserGroup,
   HiOutlineLibrary,
@@ -326,197 +327,203 @@ const AdminDashboard = () => {
       </div>
 
       {/* System Logs Modal */}
-      {activeModal === "logs" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-gray-900">
-                System Logs
-              </h2>
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="rounded-lg p-1 text-gray-500 hover:bg-gray-100"
-              >
-                <HiOutlineX size={20} />
-              </button>
-            </div>
-
-            {toolMessage.text && toolMessage.type === "error" && (
-              <div className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-                {toolMessage.text}
+      {activeModal === "logs" &&
+        createPortal(
+          <div className="fixed inset-0 z-[2000] flex items-center justify-center overflow-y-auto bg-black/40 p-4">
+            <div className="my-auto w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-lg font-semibold text-gray-900">
+                  System Logs
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setActiveModal(null)}
+                  className="rounded-lg p-1 text-gray-500 hover:bg-gray-100"
+                >
+                  <HiOutlineX size={20} />
+                </button>
               </div>
-            )}
 
-            <div className="max-h-96 overflow-y-auto divide-y divide-gray-100">
-              {logsLoading ? (
-                <p className="py-8 text-center text-sm text-gray-500">
-                  Loading logs...
-                </p>
-              ) : logs.length === 0 ? (
-                <p className="py-8 text-center text-sm text-gray-500">
-                  No logs recorded yet. Perform an admin action to see entries.
-                </p>
-              ) : (
-                logs.map((log) => (
-                  <div
-                    key={log._id}
-                    className="flex flex-col gap-1 py-3 text-sm sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <div>
-                      <span className="inline-block rounded bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-700 mr-2">
-                        {log.action}
-                      </span>
-                      <span className="text-gray-800">{log.details}</span>
-                      <div className="text-xs text-gray-500 mt-0.5">
-                        By: {log.actor?.name || log.actor?.email || "Admin"}
+              {toolMessage.text && toolMessage.type === "error" && (
+                <div className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                  {toolMessage.text}
+                </div>
+              )}
+
+              <div className="max-h-96 overflow-y-auto divide-y divide-gray-100">
+                {logsLoading ? (
+                  <p className="py-8 text-center text-sm text-gray-500">
+                    Loading logs...
+                  </p>
+                ) : logs.length === 0 ? (
+                  <p className="py-8 text-center text-sm text-gray-500">
+                    No logs recorded yet. Perform an admin action to see entries.
+                  </p>
+                ) : (
+                  logs.map((log) => (
+                    <div
+                      key={log._id}
+                      className="flex flex-col gap-1 py-3 text-sm sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <div>
+                        <span className="inline-block rounded bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-700 mr-2">
+                          {log.action}
+                        </span>
+                        <span className="text-gray-800">{log.details}</span>
+                        <div className="text-xs text-gray-500 mt-0.5">
+                          By: {log.actor?.name || log.actor?.email || "Admin"}
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-400 whitespace-nowrap">
+                        {new Date(log.createdAt).toLocaleString()}
                       </div>
                     </div>
-                    <div className="text-xs text-gray-400 whitespace-nowrap">
-                      {new Date(log.createdAt).toLocaleString()}
-                    </div>
-                  </div>
-                ))
-              )}
+                  ))
+                )}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
 
       {/* Settings Modal */}
-      {activeModal === "settings" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-gray-900">
-                Platform Settings
-              </h2>
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="rounded-lg p-1 text-gray-500 hover:bg-gray-100"
-              >
-                <HiOutlineX size={20} />
-              </button>
-            </div>
+      {activeModal === "settings" &&
+        createPortal(
+          <div className="fixed inset-0 z-[2000] flex items-center justify-center overflow-y-auto bg-black/40 p-4">
+            <div className="my-auto w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-lg font-semibold text-gray-900">
+                  Platform Settings
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setActiveModal(null)}
+                  className="rounded-lg p-1 text-gray-500 hover:bg-gray-100"
+                >
+                  <HiOutlineX size={20} />
+                </button>
+              </div>
 
-            {settingsLoading ? (
-              <p className="py-8 text-center text-sm text-gray-500">
-                Loading settings...
-              </p>
-            ) : (
-              <form onSubmit={handleSaveSettings} className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Site Name
-                  </label>
-                  <input
-                    type="text"
-                    value={settings.siteName}
-                    onChange={(e) =>
-                      setSettings((prev) => ({
-                        ...prev,
-                        siteName: e.target.value,
-                      }))
-                    }
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Max Listings Per Seller
-                  </label>
-                  <input
-                    type="number"
-                    min="1"
-                    value={settings.maxListingsPerSeller}
-                    onChange={(e) =>
-                      setSettings((prev) => ({
-                        ...prev,
-                        maxListingsPerSeller: e.target.value,
-                      }))
-                    }
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
-                  />
-                </div>
-
-                <label className="flex items-center justify-between rounded-lg border border-gray-200 p-3 cursor-pointer">
-                  <span className="text-sm text-gray-800">
-                    Allow New Registrations
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={settings.allowRegistrations}
-                    onChange={(e) =>
-                      setSettings((prev) => ({
-                        ...prev,
-                        allowRegistrations: e.target.checked,
-                      }))
-                    }
-                    className="h-4 w-4 accent-teal-600"
-                  />
-                </label>
-
-                <label className="flex items-center justify-between rounded-lg border border-gray-200 p-3 cursor-pointer">
-                  <span className="text-sm text-gray-800">
-                    Auto-Approve Sellers
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={settings.autoApproveSellers}
-                    onChange={(e) =>
-                      setSettings((prev) => ({
-                        ...prev,
-                        autoApproveSellers: e.target.checked,
-                      }))
-                    }
-                    className="h-4 w-4 accent-teal-600"
-                  />
-                </label>
-
-                <label className="flex items-center justify-between rounded-lg border border-gray-200 p-3 cursor-pointer">
-                  <span className="text-sm text-gray-800">Maintenance Mode</span>
-                  <input
-                    type="checkbox"
-                    checked={settings.maintenanceMode}
-                    onChange={(e) =>
-                      setSettings((prev) => ({
-                        ...prev,
-                        maintenanceMode: e.target.checked,
-                      }))
-                    }
-                    className="h-4 w-4 accent-teal-600"
-                  />
-                </label>
-
-                {toolMessage.text && toolMessage.type === "error" && (
-                  <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-                    {toolMessage.text}
+              {settingsLoading ? (
+                <p className="py-8 text-center text-sm text-gray-500">
+                  Loading settings...
+                </p>
+              ) : (
+                <form onSubmit={handleSaveSettings} className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Site Name
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.siteName}
+                      onChange={(e) =>
+                        setSettings((prev) => ({
+                          ...prev,
+                          siteName: e.target.value,
+                        }))
+                      }
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
+                    />
                   </div>
-                )}
 
-                <div className="flex justify-end gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setActiveModal(null)}
-                    className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={settingsSaving}
-                    className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700 disabled:opacity-60"
-                  >
-                    {settingsSaving ? "Saving..." : "Save Settings"}
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Max Listings Per Seller
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      value={settings.maxListingsPerSeller}
+                      onChange={(e) =>
+                        setSettings((prev) => ({
+                          ...prev,
+                          maxListingsPerSeller: e.target.value,
+                        }))
+                      }
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
+                    />
+                  </div>
+
+                  <label className="flex items-center justify-between rounded-lg border border-gray-200 p-3 cursor-pointer">
+                    <span className="text-sm text-gray-800">
+                      Allow New Registrations
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={settings.allowRegistrations}
+                      onChange={(e) =>
+                        setSettings((prev) => ({
+                          ...prev,
+                          allowRegistrations: e.target.checked,
+                        }))
+                      }
+                      className="h-4 w-4 accent-teal-600"
+                    />
+                  </label>
+
+                  <label className="flex items-center justify-between rounded-lg border border-gray-200 p-3 cursor-pointer">
+                    <span className="text-sm text-gray-800">
+                      Auto-Approve Sellers
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={settings.autoApproveSellers}
+                      onChange={(e) =>
+                        setSettings((prev) => ({
+                          ...prev,
+                          autoApproveSellers: e.target.checked,
+                        }))
+                      }
+                      className="h-4 w-4 accent-teal-600"
+                    />
+                  </label>
+
+                  <label className="flex items-center justify-between rounded-lg border border-gray-200 p-3 cursor-pointer">
+                    <span className="text-sm text-gray-800">
+                      Maintenance Mode
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={settings.maintenanceMode}
+                      onChange={(e) =>
+                        setSettings((prev) => ({
+                          ...prev,
+                          maintenanceMode: e.target.checked,
+                        }))
+                      }
+                      className="h-4 w-4 accent-teal-600"
+                    />
+                  </label>
+
+                  {toolMessage.text && toolMessage.type === "error" && (
+                    <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                      {toolMessage.text}
+                    </div>
+                  )}
+
+                  <div className="flex justify-end gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal(null)}
+                      className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={settingsSaving}
+                      className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700 disabled:opacity-60"
+                    >
+                      {settingsSaving ? "Saving..." : "Save Settings"}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </>
   );
 };

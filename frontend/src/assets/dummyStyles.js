@@ -124,7 +124,7 @@ export const adminUsersStyles = {
   cardTitle: "text-[1.25rem] font-extrabold text-text-main",
   userCount: "text-sm font-semibold text-text-muted",
   userCountSpan: "text-text-main",
-  tableWrapper: "overflow-x-auto touch-pan-x",
+  tableWrapper: "w-full overflow-x-auto [-webkit-overflow-scrolling:touch]",
   table: "w-full border-collapse min-w-[800px]",
   thead: "bg-[#f8fafc] text-[#64748b] text-[0.7rem] font-bold uppercase tracking-[0.05em]",
   tableRow: "border-b border-[#f1f5f9]",
@@ -1088,7 +1088,7 @@ export const verifyEmailStyles = {
 export const adminLayoutStyles = {
   layout: "flex min-h-screen bg-bg-alt overflow-x-hidden",
   mainWrapper: "flex-1 flex flex-col min-w-0 min-h-screen md:pl-[260px]",
-  mainContent: "flex-1 overflow-y-auto p-5 md:p-8 relative scroll-smooth fade-in",
+  mainContent: "flex-1 overflow-y-auto p-5 md:p-8 relative scroll-smooth",
 };
 
 export const adminSidebarStyles = {
@@ -1115,7 +1115,7 @@ export const dashboardNavbarStyles = {
 export const sellerLayoutStyles = {
   container: "flex h-screen bg-bg-alt overflow-hidden",
   contentWrapper: "flex-1 flex flex-col min-w-0 h-full overflow-hidden transition-all duration-300 md:ml-[260px]",
-  main: "flex-1 overflow-y-auto p-5 md:p-8 relative scroll-smooth fade-in",
+  main: "flex-1 overflow-y-auto p-5 md:p-8 relative scroll-smooth",
 };
 
 export const reviewSectionStyles = {

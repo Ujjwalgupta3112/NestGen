@@ -244,7 +244,7 @@ const AdminUsers = () => {
                           </div>
                           {user.phone && (
                             <div className={s.contactPhone}>
-                              <HiOutlineIdentification color="#94a3b8" />{" "}
+                              <HiOutlineIdentification color="#94a2b8" />{" "}
                               {user.phone}
                             </div>
                           )}
