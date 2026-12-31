@@ -1,0 +1,111 @@
+import React, { useState, useEffect } from 'react'; // FIXED: Added missing hooks
+import { adminContactsStyles as s } from "../../assets/dummyStyles"; // FIXED: Added 'as s'
+import { useAuth } from "../../context/AuthContext";
+import API_URL from '../../config'; // FIXED: Added missing import
+import axios from 'axios'; // FIXED: Added missing import
+
+// FIXED: Added missing HiOutlinePhone and HiOutlineClock imports
+import { HiOutlineMail, HiOutlinePhone, HiOutlineClock } from 'react-icons/hi';
+
+const AdminContacts = () => {
+    const { token } = useAuth();
+    const [contacts, setContacts] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    // to fetch contact
+    const fetchContacts = async () => {
+        try {
+            const res = await axios.get(`${API_URL}/api/contact`, {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+            if (res.data.success) {
+                setContacts(res.data.contacts);
+            }
+        } catch (err) {
+            console.error("Error fetching contacts:", err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchContacts();
+    }, [token]);
+
+    if (loading) {
+        return (
+            <div className="loader-full-page">
+                <div className="loader"></div>
+            </div>
+        );
+    }
+
+    return (
+        <>
+            {/* FIXED: Removed the stray </> tag that was breaking the layout */}
+            <div className={s.container}>
+                <h1 className={s.heading}>Contact Requests</h1>
+                <p className={s.subheading}>Manage and Read inquiries from platform users.</p>
+            </div>
+
+            <div className={s.card}>
+                {/* FIXED: Moved the closing </div> to AFTER the h2 tag */}
+                <div className={s.cardHeader}>
+                    {/* FIXED: Changed {{contacts.length}} to {contacts.length} */}
+                    <h2 className={s.cardTitle}>Inbox {contacts.length}</h2>
+                </div>
+
+                {contacts.length === 0 ? (
+                    <div className={s.emptyState}>
+                        <HiOutlineMail size={48} className={s.emptyIcon} />
+                        <p>No contact messages yet. Inbox is clear.</p>
+                    </div>
+                ) : (
+                    <div className={s.contactList}> 
+                        {contacts.map((contact, index) => (
+                            <div key={contact._id} className={s.contactItem(index, contacts.length)}>
+                                <div className={s.contactHeader}>
+                                    <div className="flex gap-5">
+                                        <div className={s.avatarWrapper(contact.role)}>
+                                            {contact.name.charAt(0).toUpperCase()}
+                                        </div>
+                                        <div>
+                                            <div className={s.nameBadgeContainer}>
+                                                <h3 className={s.name}>{contact.name}</h3>
+                                                <span className={s.roleBadge(contact.role)}>{contact.role}</span>
+                                            </div>
+                                            
+                                            <div className={s.contactDetails}>
+                                                <div className={s.detailItem}>
+                                                    <HiOutlineMail size={16} /> 
+                                                    {contact.email}
+                                                </div>
+                                                {contact.phone && (
+                                                    <div className={s.detailItem}>
+                                                        <HiOutlinePhone size={16} /> 
+                                                        {contact.phone}
+                                                    </div>
+                                                )}
+
+                                                <div className={s.detailItem}>
+                                                    <HiOutlineClock size={16} /> {" "}
+                                                    {new Date(contact.createdAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className={s.messageBox}>{contact.message}</div>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </>
+    );
+};
+
+export default AdminContacts;

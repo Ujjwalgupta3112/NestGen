@@ -1,0 +1,30 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { HiOutlineLibrary } from "react-icons/hi";
+import { logoStyles as s } from "../../assets/dummyStyles";
+
+const Logo = ({
+  fontSize = "1.5rem",
+  iconSize = 24,
+  showText = true,
+  className = "",
+  style = {},
+  ...props
+}) => {
+  return (
+    <Link
+      to="/"
+      {...props}
+      className={`${s.link} ${className}`}
+      style={{ fontSize, ...style }}
+    >
+      <div className={s.iconWrapper}>
+        <HiOutlineLibrary size={iconSize} />
+      </div>
+
+      {showText && <span className={s.text}>NestGen</span>}
+    </Link>
+  );
+};
+
+export default Logo;
