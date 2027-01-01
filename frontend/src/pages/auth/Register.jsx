@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { HiEye, HiEyeOff } from "react-icons/hi";
 import { Link, useNavigate } from "react-router-dom";
 import { registerStyles as s } from "../../assets/dummyStyles";
-import { useAuth } from "../../context/AuthContext"; // Capitalized AuthContext standard
+import { useAuth } from "../../context/AuthContext";
 import Navbar from "../../components/common/Navbar";
 
 const Register = () => {
@@ -15,7 +15,7 @@ const Register = () => {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [isLoading, setIsLoading] = useState(false); // Fixed: matched variable names
+  const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   const { register } = useAuth();
@@ -33,13 +33,11 @@ const Register = () => {
     setSuccess("");
     setIsLoading(true);
 
-    // Fixed: calling registerUser instead of register
     const result = await register(formData);
 
     if (result.success) {
       setSuccess("Registration Successful! Redirecting to verification... ");
       setTimeout(
-        // Fixed: added missing closing brace for the state object
         () => navigate("/verify-email", { state: { email: formData.email } }),
         1500
       );
@@ -127,7 +125,6 @@ const Register = () => {
 
             <div>
               <label className="block mb-3 font-medium">Select Role</label>
-              {/* Fixed: Consolidated into a single clean role container */}
               <div className={s.roleContainer}>
                 <label
                   className={`${s.roleLabelBase} ${
@@ -136,7 +133,6 @@ const Register = () => {
                       : s.roleLabelInactive
                   }`}
                 >
-                  {/* Fixed: Added missing opening angle brackets for inputs */}
                   <input
                     type="radio"
                     name="role"
@@ -177,7 +173,6 @@ const Register = () => {
             </button>
           </form>
 
-          {/* Fixed: Corrected spacing formatting for React */}
           <p className={s.footerText}>
             Already have an account?{" "}
             <Link to="/login" className={s.loginLink}>

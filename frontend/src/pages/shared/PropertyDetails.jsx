@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { propertyDetailsStyles as s } from "../../assets/dummyStyles";
 import Navbar from "../../components/common/Navbar";
 import { useParams, useNavigate, Link } from "react-router-dom";
@@ -93,6 +94,15 @@ const PropertyDetails = () => {
 
     fetchDetails();
   }, [id, user, token]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [lightboxIndex]);
 
   const isInWishlist = wishlistedIds.includes(String(id));
 
@@ -224,6 +234,44 @@ const PropertyDetails = () => {
       (prev) => (prev - 1 + safeImages.length) % safeImages.length
     );
 
+  const lightboxModal =
+    lightboxIndex !== null
+      ? createPortal(
+          <div className={c(s.lightboxOverlay)} onClick={closeLightbox}>
+            <button onClick={closeLightbox} className={c(s.lightboxCloseBtn)}>
+              <HiX size={24} className={c(s.lightboxCloseIcon)} />
+            </button>
+
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className={c(s.lightboxContent)}
+            >
+              <img
+                src={safeImages[lightboxIndex]}
+                alt="Enlarged property"
+                className={c(s.lightboxImage)}
+              />
+
+              {safeImages.length > 1 && (
+                <>
+                  <button onClick={prevImage} className={c(s.lightboxPrevBtn)}>
+                    <HiChevronLeft size={30} />
+                  </button>
+                  <button onClick={nextImage} className={c(s.lightboxNextBtn)}>
+                    <HiChevronRight size={30} />
+                  </button>
+                </>
+              )}
+
+              <div className={c(s.lightboxCounter)}>
+                {lightboxIndex + 1} / {safeImages.length}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
+
   return (
     <div className={c(s.pageContainer)}>
       <Navbar />
@@ -352,40 +400,7 @@ const PropertyDetails = () => {
           </div>
         </div>
 
-        {/* Lightbox Modal */}
-        {lightboxIndex !== null && (
-          <div className={c(s.lightboxOverlay)} onClick={closeLightbox}>
-            <button onClick={closeLightbox} className={c(s.lightboxCloseBtn)}>
-              <HiX size={24} className={c(s.lightboxCloseIcon)} />
-            </button>
-
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className={c(s.lightboxContent)}
-            >
-              <img
-                src={safeImages[lightboxIndex]}
-                alt="Enlarged property"
-                className={c(s.lightboxImage)}
-              />
-
-              {safeImages.length > 1 && (
-                <>
-                  <button onClick={prevImage} className={c(s.lightboxPrevBtn)}>
-                    <HiChevronLeft size={30} />
-                  </button>
-                  <button onClick={nextImage} className={c(s.lightboxNextBtn)}>
-                    <HiChevronRight size={30} />
-                  </button>
-                </>
-              )}
-
-              <div className={c(s.lightboxCounter)}>
-                {lightboxIndex + 1} / {safeImages.length}
-              </div>
-            </div>
-          </div>
-        )}
+        {lightboxModal}
 
         {/* Main Content Layout */}
         <div className={c(s.detailsLayout)}>
