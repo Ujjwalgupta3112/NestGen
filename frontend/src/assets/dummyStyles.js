@@ -534,10 +534,11 @@ export const chatMessagesStyles = {
   loaderFullPage: "loader-full-page",
   loader: "loader",
   chatContainer: "flex flex-col overflow-hidden",
-  chatContainerSeller: "h-[calc(100vh-96px)] min-h-[520px]",
-  chatContainerNonSeller: "h-[calc(100vh-88px)] pt-24 max-lg:pt-20",
+  chatContainerSeller: "h-[calc(100dvh-84px)] min-h-[460px]",
+  chatContainerNonSeller:
+    "h-[calc(100dvh-64px)] lg:h-[calc(100dvh-88px)] pt-16 lg:pt-24",
   chatWrapper:
-    "flex flex-1 bg-[#f8fafc] font-sans relative overflow-hidden rounded-2xl border border-[#e2e8f0]",
+    "flex flex-1 min-h-0 bg-[#f8fafc] font-sans relative overflow-hidden rounded-2xl border border-[#e2e8f0]",
   sidebar:
     "w-full absolute inset-0 z-10 transition-transform duration-300 lg:relative lg:w-[350px] shrink-0 bg-white border-r border-[#e2e8f0] flex flex-col lg:translate-x-0",
   sidebarHidden: "-translate-x-full lg:-translate-x-0 hidden lg:flex",
@@ -561,15 +562,15 @@ export const chatMessagesStyles = {
   deleteChatButton:
     "bg-transparent border-none text-[#94a3b8] p-2 rounded-lg cursor-pointer opacity-100 md:opacity-0 transition-all duration-200 flex items-center justify-center hover:text-red-500 hover:bg-red-100 md:group-hover:opacity-100",
   chatArea:
-    "absolute inset-0 z-[5] lg:relative lg:flex-1 lg:z-auto flex flex-col bg-white w-full",
+    "absolute inset-0 z-[5] lg:relative lg:flex-1 lg:z-auto flex flex-col min-h-0 bg-white w-full",
   chatHeader:
-    "p-[12px_16px] md:p-[15px_25px] bg-white sticky md:relative top-0 z-20 border-b border-[#e2e8f0] flex items-center justify-between",
+    "p-[12px_16px] md:p-[15px_25px] bg-white shrink-0 z-20 border-b border-[#e2e8f0] flex items-center justify-between",
   chatHeaderLeft: "flex items-center gap-3",
   backButton:
     "flex lg:hidden mr-2.5 bg-[#f1f5f9] border-none p-1.5 rounded-full text-[#1e293b]",
   chatPartnerName: "font-bold text-[#1e293b]",
   messagesArea:
-    "p-[15px] pb-[80px] md:p-[25px] md:pb-[25px] overflow-y-auto flex-1 flex flex-col gap-[15px] bg-[#f8fafc]",
+    "p-[15px] md:p-[25px] overflow-y-auto flex-1 min-h-0 flex flex-col gap-[15px] bg-[#f8fafc]",
   messageBubble:
     "max-w-[85%] md:max-w-[70%] p-[12px_18px] rounded-[20px] text-[0.95rem] leading-[1.5] relative",
   messageOwn:
@@ -584,11 +585,11 @@ export const chatMessagesStyles = {
     "bg-transparent border-none text-white/70 cursor-pointer p-0.5 rounded transition-all duration-200 mt-0.5 hover:text-white hover:bg-white/20",
   messageTime: "text-[0.75rem] mt-1.5 opacity-75 block",
   messageForm:
-    "p-[12px_15px] md:p-[18px_25px] bg-white sticky md:relative bottom-0 border-t border-[#e2e8f0] flex gap-[12px] items-center",
+    "p-[10px_14px] md:p-[18px_25px] bg-white shrink-0 border-t border-[#e2e8f0] flex gap-[10px] md:gap-[12px] items-center",
   messageInput:
-    "flex-1 min-w-0 border border-[#e2e8f0] rounded-[30px] p-[12px_22px] outline-none text-[0.95rem] transition-colors duration-200 focus:border-primary",
+    "flex-1 min-w-0 border border-[#e2e8f0] rounded-[30px] p-[11px_18px] md:p-[12px_22px] outline-none text-[0.95rem] transition-colors duration-200 focus:border-primary",
   sendButton:
-    "bg-primary text-white border-none w-[45px] h-[45px] rounded-full cursor-pointer flex items-center justify-center transition-all duration-200 text-xl hover:bg-primary-dark hover:scale-105 active:scale-95 shrink-0",
+    "bg-primary text-white border-none w-[44px] h-[44px] md:w-[45px] md:h-[45px] rounded-full cursor-pointer flex items-center justify-center transition-all duration-200 text-xl hover:bg-primary-dark hover:scale-105 active:scale-95 shrink-0",
   sendIcon: "rotate-90",
   noChatSelected:
     "flex-1 flex flex-col items-center justify-center text-[#94a3b8] text-center p-10",
