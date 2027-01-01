@@ -14,7 +14,7 @@ export default defineConfig({
         name: "NestGen Estates",
         short_name: "NestGen",
         description: "Find verified properties to buy and rent with NestGen Estates.",
-        theme_color: "#0d9488",
+        theme_color: "#ffffff",
         background_color: "#ffffff",
         display: "standalone",
         start_url: "/",
