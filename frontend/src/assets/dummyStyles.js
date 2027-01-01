@@ -637,47 +637,53 @@ export const contactStyles = {
 export const profileStyles = {
   containerWrapper: (role) =>
     role !== "seller"
-      ? "bg-bg-alt min-h-screen pt-32 max-lg:pt-28"
+      ? "bg-bg-alt min-h-screen pt-16 lg:pt-28 pb-8"
       : "bg-transparent min-h-auto",
   mainContainer: (role) =>
-    `container fade-in max-w-[800px] mb-16 ${
-      role !== "seller" ? "mx-auto pt-12" : "mx-0 pt-0"
+    `container fade-in max-w-[800px] mb-10 ${
+      role !== "seller" ? "mx-auto pt-3 md:pt-8" : "mx-0 pt-0"
     }`,
-  header: "mb-12 md:text-center md:mb-8",
-  pageTitle: "text-[2.5rem] mb-2 md:text-[2rem]",
-  pageSubtitle: "text-text-muted",
-  card: "card-premium p-12 md:p-6",
+  header: "mb-5 md:text-center md:mb-8",
+  pageTitle:
+    "text-[1.75rem] md:text-[2.5rem] font-extrabold mb-1 leading-tight",
+  pageSubtitle: "text-text-muted text-sm md:text-base",
+  card: "card-premium p-5 md:p-10",
   profileHeader:
-    "flex flex-col md:flex-row items-center gap-4 md:gap-8 mb-10 md:mb-16 text-center md:text-left",
+    "flex flex-col md:flex-row items-center gap-3 md:gap-8 mb-6 md:mb-12 text-center md:text-left",
   avatarSection: "relative",
   avatarWrapper:
-    "w-[120px] h-[120px] rounded-[2.5rem] bg-primary-light overflow-hidden flex items-center justify-center text-[3rem] font-bold text-primary border-4 border-white shadow-lg",
+    "w-24 h-24 md:w-[120px] md:h-[120px] rounded-[2rem] md:rounded-[2.5rem] bg-primary-light overflow-hidden flex items-center justify-center text-[2.25rem] md:text-[3rem] font-bold text-primary border-4 border-white shadow-lg",
   avatarImage: "w-full h-full object-cover",
   avatarPlaceholder: "text-primary opacity-60",
   uploadButton:
-    "absolute -bottom-2.5 -right-2.5 bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center cursor-pointer shadow-[0_4px_10px_rgba(0,0,0,0.2)] border-4 border-white z-10 hover:bg-primary-dark transition-colors",
+    "absolute -bottom-2 -right-2 bg-primary text-white w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center cursor-pointer shadow-[0_4px_10px_rgba(0,0,0,0.2)] border-4 border-white z-10 hover:bg-primary-dark transition-colors",
   removeButton:
-    "absolute -top-2.5 -right-2.5 bg-red-500 text-white w-10 h-10 rounded-full flex items-center justify-center cursor-pointer shadow-[0_4px_10px_rgba(0,0,0,0.2)] border-4 border-white z-10 hover:bg-red-600 transition-colors",
-  userName: "text-[1.75rem] mb-1 break-all sm:break-normal",
-  roleBadge: "badge badge-sale bg-primary-light text-primary px-4 py-2 rounded-xl",
-  errorMessage: "p-4 bg-red-100 text-red-600 rounded-xl mb-8",
-  editForm: "flex flex-col gap-8",
-  label: "block mb-2 text-sm font-semibold",
+    "absolute -top-2 -right-2 bg-red-500 text-white w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center cursor-pointer shadow-[0_4px_10px_rgba(0,0,0,0.2)] border-4 border-white z-10 hover:bg-red-600 transition-colors",
+  userName:
+    "text-[1.5rem] md:text-[1.75rem] font-bold mb-1 break-all sm:break-normal",
+  roleBadge:
+    "badge badge-sale bg-primary-light text-primary px-3.5 py-1.5 rounded-xl",
+  errorMessage: "p-3.5 bg-red-100 text-red-600 rounded-xl mb-5 text-sm",
+  editForm: "flex flex-col gap-4 md:gap-6",
+  label: "block mb-1.5 text-sm font-semibold",
   input:
-    "w-full p-3.5 rounded-xl border border-border outline-none focus:border-primary transition-colors",
+    "w-full p-3 md:p-3.5 rounded-xl border border-border outline-none focus:border-primary transition-colors",
   textarea:
-    "w-full h-[100px] p-3.5 rounded-xl border border-border outline-none resize-none focus:border-primary transition-colors",
-  formActions: "flex flex-col md:flex-row gap-4 mt-4",
-  saveButton: "btn btn-primary flex-1 flex items-center justify-center gap-2",
-  cancelButton: "btn btn-outline flex-1 flex items-center justify-center gap-2",
-  infoSection: "flex flex-col gap-10",
-  infoItem: "flex items-center gap-6",
+    "w-full h-[76px] md:h-[100px] p-3 md:p-3.5 rounded-xl border border-border outline-none resize-none focus:border-primary transition-colors",
+  formActions:
+    "flex flex-col sm:flex-row gap-3 mt-2 sticky bottom-3 z-20 bg-white/95 backdrop-blur p-2 rounded-2xl border border-[#e2e8f0] shadow-md sm:static sm:bg-transparent sm:backdrop-blur-none sm:p-0 sm:rounded-none sm:border-none sm:shadow-none",
+  saveButton:
+    "btn btn-primary py-3 flex-1 flex items-center justify-center gap-2",
+  cancelButton:
+    "btn btn-outline py-3 flex-1 flex items-center justify-center gap-2",
+  infoSection: "flex flex-col gap-5 md:gap-8",
+  infoItem: "flex items-center gap-4 md:gap-6",
   infoIcon:
-    "w-12 h-12 rounded-2xl bg-[#f8fafc] flex items-center justify-center text-primary shrink-0",
-  infoLabel: "text-sm text-text-muted mb-0.5",
+    "w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-[#f8fafc] flex items-center justify-center text-primary shrink-0",
+  infoLabel: "text-xs md:text-sm text-text-muted mb-0.5",
   infoValue: "font-semibold break-all sm:break-normal",
-  editButtonWrapper: "mt-8 pt-8 border-t border-border",
-  editProfileButton: "btn btn-primary px-10 py-3.5",
+  editButtonWrapper: "mt-6 pt-5 border-t border-border",
+  editProfileButton: "btn btn-primary w-full sm:w-auto px-8 py-3",
 };
 
 export const landingPageStyles = {
