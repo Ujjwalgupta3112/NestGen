@@ -268,19 +268,19 @@ export const sellerRequestsStyles = {
 export const wishlistStyles = {
   loaderFullPage: "loader-full-page",
   loader: "loader",
-  pageContainer: "bg-bg-alt min-h-screen pt-32 max-lg:pt-28",
-  mainContainer: "container fade-in py-12 px-4 md:px-8",
-  headingWrapper: "mb-12",
-  heading: "text-[2.5rem] mb-2",
-  subheading: "text-text-muted",
-  emptyCard: "card-premium py-24 px-8 text-center",
+  pageContainer: "bg-bg-alt min-h-screen pt-16 lg:pt-28 pb-10",
+  mainContainer: "container fade-in pt-4 pb-8 md:py-12 px-4 md:px-8",
+  headingWrapper: "mb-5 md:mb-10",
+  heading: "text-[1.75rem] md:text-[2.5rem] font-extrabold mb-1 leading-tight",
+  subheading: "text-text-muted text-sm md:text-base",
+  emptyCard: "card-premium py-16 md:py-24 px-6 md:px-8 text-center",
   emptyIconWrapper:
-    "bg-bg-alt w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-8 text-text-muted",
-  emptyTitle: "mb-4",
-  emptyText: "text-text-muted mb-8",
+    "bg-bg-alt w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-text-muted",
+  emptyTitle: "mb-3 text-xl md:text-2xl font-bold",
+  emptyText: "text-text-muted mb-6 text-sm md:text-base",
   browseButton: "btn btn-primary",
   gridContainer:
-    "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:justify-items-center",
+    "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8 sm:justify-items-center",
   removeButton:
     "btn w-full p-3 rounded-xl bg-[#fff5f5] text-[#ef4444] border border-[#fee2e2] flex items-center justify-center gap-2 font-bold",
 };
@@ -597,16 +597,18 @@ export const chatMessagesStyles = {
 };
 
 export const contactStyles = {
-  container: "min-h-screen bg-[#f8fafc] pt-0",
-  mainContainer: "container pt-4 pb-12 px-6 max-w-[1000px] mx-auto",
-  header: "text-center mb-8",
-  heading: "text-[2.25rem] font-extrabold text-text-main mb-2",
-  subheading: "text-text-muted text-[1rem] max-w-[600px] mx-auto",
-  grid: "grid grid-cols-[1fr_1.5fr] gap-10 items-start max-lg:grid-cols-1 max-lg:gap-8",
-  contactInfoContainer: "flex flex-col gap-6",
-  contactInfoCard: "card-premium p-7",
-  contactItem: "flex items-center gap-4",
-  contactItemMarginBottom: "mb-5",
+  container: "min-h-screen bg-[#f8fafc] pt-16 lg:pt-24",
+  mainContainer:
+    "container pt-3 pb-10 md:pt-6 px-4 md:px-6 max-w-[1000px] mx-auto",
+  header: "text-center mb-5 md:mb-8",
+  heading:
+    "text-[1.85rem] md:text-[2.25rem] font-extrabold text-text-main mb-1.5 leading-tight",
+  subheading: "text-text-muted text-sm md:text-[1rem] max-w-[600px] mx-auto",
+  grid: "grid grid-cols-[1fr_1.5fr] gap-6 md:gap-10 items-start max-lg:grid-cols-1",
+  contactInfoContainer: "flex flex-col gap-4 md:gap-6",
+  contactInfoCard: "card-premium p-5 md:p-7",
+  contactItem: "flex items-center gap-3 md:gap-4",
+  contactItemMarginBottom: "mb-4 md:mb-5",
   contactIconWrapper:
     "w-10 h-10 rounded-xl bg-primary-light text-primary flex items-center justify-center",
   contactIconWrapperAlt:
@@ -614,24 +616,25 @@ export const contactStyles = {
   contactTitle: "font-bold text-base",
   contactDetail: "text-text-muted text-[0.9rem]",
   quickSupportCard:
-    "card-premium h-[190px] bg-primary text-white flex flex-col justify-center items-center p-7 text-center",
-  quickSupportTitle: "mb-2 font-bold text-xl",
-  quickSupportText: "text-[0.9rem] opacity-90",
-  formCard: "card-premium p-8",
+    "card-premium h-[150px] md:h-[190px] bg-primary text-white flex flex-col justify-center items-center p-5 md:p-7 text-center",
+  quickSupportTitle: "mb-1.5 font-bold text-lg md:text-xl",
+  quickSupportText: "text-[0.875rem] md:text-[0.9rem] opacity-90",
+  formCard: "card-premium p-5 md:p-8",
   successContainer: "text-center py-8",
   successIcon: "text-primary mx-auto mb-6",
   successTitle: "mb-4 text-2xl font-bold",
   successMessage: "text-text-muted mb-8",
   successButton: "btn btn-primary py-3 px-8",
-  form: "flex flex-col gap-5",
+  form: "flex flex-col gap-4 md:gap-5",
   formTwoColGrid: "grid grid-cols-2 gap-4 max-sm:grid-cols-1",
   inputGroup: "",
-  label: "block mb-2 font-semibold text-[0.9rem] items-center",
+  label: "block mb-1.5 font-semibold text-[0.9rem] items-center",
   input:
     "w-full p-3 rounded-xl border border-[#e2e8f0] outline-none transition-colors focus:border-primary",
-  textarea: "h-[130px] resize-none",
+  textarea: "h-[110px] md:h-[130px] resize-none",
   errorMessage: "text-red-600 text-[0.875rem] p-3 bg-red-50 rounded-lg",
-  submitButton: "btn btn-primary w-full p-4 rounded-xl font-bold text-base mt-2",
+  submitButton:
+    "btn btn-primary w-full p-3.5 md:p-4 rounded-xl font-bold text-base mt-1",
 };
 
 export const profileStyles = {
